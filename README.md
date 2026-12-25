@@ -3,7 +3,7 @@
   SunOS
 </h2>
 
-<p align="center">基于孙学的个人操作系统</p>
+<p align="center">SunOS：基于孙学的个人操作系统</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24" />
