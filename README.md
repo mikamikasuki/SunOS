@@ -1,5 +1,5 @@
 <h2 align="center">
-  <img src="apps/web/public/logo.png" width="32" align="center" alt="" />
+  <img src="https://cdn.jsdelivr.net/gh/mikamikasuki/SunOS@5c071865f42a827247667291785aeb803eea4504/apps/web/public/logo.png" width="32" align="center" alt="" />
   SunOS
 </h2>
 
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/home.png" alt="SunOS 主页面，极光主题" />
+  <img src="https://cdn.jsdelivr.net/gh/mikamikasuki/SunOS@5c071865f42a827247667291785aeb803eea4504/docs/images/home.png" alt="SunOS 主页面，极光主题" />
 </p>
 
 SunOS 包括日报、探索、健康、投资、对话、待办、日记和自动化流程。本地运行，数据存在自己的电脑上，支持本地模型和远程模型。
