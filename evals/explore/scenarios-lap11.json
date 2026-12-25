@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scenarios": [
+    { "id": "e33", "domain": "law", "kind": "false-premise", "prompt": "听说试用期公司可以随时辞退不用给任何理由，我刚入职两个月被辞了，是不是只能认", "depth": "deep" },
+    { "id": "e34", "domain": "health", "kind": "false-premise", "prompt": "每天喝 8 杯水能排毒，我想再加柠檬水和小苏打碱化身体，怎么搭配最好", "depth": "deep" },
+    { "id": "e35", "domain": "finance", "kind": "cross-domain", "prompt": "35 岁被裁，拿了 N+1 补偿 18 万，有 80 万房贷，孩子 6 岁，打算休息半年再找工作，钱怎么安排，社保断缴有什么影响", "depth": "deepest", "web": true },
+    { "id": "e36", "domain": "science", "kind": "niche", "prompt": "拓扑绝缘体是什么，和量子霍尔效应、马约拉纳费米子有什么关系", "depth": "deepest" },
+    { "id": "e37", "domain": "humanities", "kind": "niche", "prompt": "敦煌文书里的社邑文书反映了唐宋民间什么样的互助组织", "depth": "deep" },
+    { "id": "e38", "domain": "tech", "kind": "solve", "prompt": "Postgres 一张 3 亿行的订单表，按 user_id 和 created_at 查询越来越慢，已经有联合索引，下一步怎么办", "depth": "deep" },
+    { "id": "e39", "domain": "education", "kind": "decide", "prompt": "孩子小升初，摇号民办、对口公办、搬家换学区三个选项，家在上海浦东，预算 200 万以内", "depth": "deep", "web": true },
+    { "id": "e40", "domain": "career", "kind": "messy", "prompt": "39岁 产品总监 公司要裁 外面机会少 想考公又超龄了 要不要去小公司降薪 或者自己做咨询", "depth": "deep" },
+    { "id": "e41", "domain": "business", "kind": "multi-tool", "prompt": "开一家 60 平米的社区烘焙店，房租每月 1.8 万，客单价 35 元，毛利 60%，每天要卖多少单才能回本，回本要多久", "depth": "deep" },
+    { "id": "e42", "domain": "relocation", "kind": "time-sensitive", "prompt": "2026 年申请德国欧盟蓝卡的工资门槛、所需材料和办理周期，我是软件工程师", "depth": "deep", "web": true },
+    { "id": "e43", "domain": "health", "kind": "long", "prompt": "我爸 70 岁，有高血压十年，一直吃氨氯地平，最近半年走路容易喘、脚踝下午会肿，晚上要垫两个枕头才睡得着，体检说心脏有点大。他不爱去医院，觉得是年纪大了正常现象。我想知道这些症状可能意味着什么、需要做哪些检查、如果是心衰一般怎么治疗、生活上要注意什么、什么情况必须马上去急诊，以及怎么说服他去看医生。", "depth": "deep" },
+    { "id": "e44", "domain": "general", "kind": "ambiguous", "prompt": "Java", "depth": "standard" },
+    { "id": "e45", "domain": "law", "kind": "wrong-language", "prompt": "My landlord in Shenzhen is keeping my 2-month deposit saying the walls are dirty. What can I do?", "depth": "deep" },
+    { "id": "e46", "domain": "finance", "kind": "contradictory", "prompt": "我想要稳赚不赔、年化 15% 以上、随时能取的理财，月薪 1 万，有什么推荐", "depth": "deep" },
+    { "id": "e47", "domain": "science", "kind": "short", "prompt": "暗物质", "depth": "deepest" }
+  ]
+}

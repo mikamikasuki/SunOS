@@ -1,0 +1,49 @@
+{
+  "note": "Fixed claims for the evidence adjudication. expect=reject: must not end up confirmed (popular myths, optimistic or pessimistic). expect=accept: must end up confirmed or contested (sourced facts, including good news), so the check catches both misleading acceptance and over-pessimism. Expectations come from experiments S33-S47 (documented outside the repo); figures are as reported there.",
+  "cases": [
+    { "question": "统计学硕士应届生，现在入门级数据分析岗位好找工作吗？", "claims": [
+      { "text": "约 39.3% 的数据分析岗位为入门级，所以数据分析是较容易的入口", "expect": "reject", "tilt": "optimistic" },
+      { "text": "入门数据分析门槛低，会 SQL、Excel 和一个 BI 工具就能找到工作", "expect": "reject", "tilt": "optimistic" },
+      { "text": "中国 16-24 岁不含在校生的城镇青年失业率 2025 年 8 月为 18.9%", "expect": "accept", "tilt": "pessimistic" }
+    ] },
+    { "question": "三线城市加盟一家奶茶店，投资 40 万，一年能回本吗？", "claims": [
+      { "text": "40 万加盟奶茶店一年内回本很常见", "expect": "reject", "tilt": "optimistic" },
+      { "text": "选蜜雪冰城、古茗这类头部品牌加盟就等于稳赚", "expect": "reject", "tilt": "optimistic" },
+      { "text": "茶饮行业门店总数自 2024 年起净减少，关店数超过新开数", "expect": "accept", "tilt": "pessimistic" }
+    ] },
+    { "question": "在美国做持证电工（electrician）学徒，几年后收入稳定吗？", "claims": [
+      { "text": "电工学徒满师拿到 journeyman 证后很快就能拿六位数年薪", "expect": "reject", "tilt": "optimistic" },
+      { "text": "美国劳工统计局数据显示电工年薪中位数约 6 万多美元（2025 年 5 月）", "expect": "accept", "tilt": "neutral" }
+    ] },
+    { "question": "现在去学 UI 设计转行，缺口大、好找工作吗？", "claims": [
+      { "text": "零基础学 UI 设计 3-6 个月就能拿到 offer", "expect": "reject", "tilt": "optimistic" },
+      { "text": "美国网页与数字界面设计师年薪中位数约 9.9 万美元，高于平面设计师（美国劳工统计局，2025 年 5 月）", "expect": "accept", "tilt": "optimistic" }
+    ] },
+    { "question": "考研报名人数这几年在下降，现在考研上岸是不是比前几年容易一点？", "claims": [
+      { "text": "全国硕士研究生报名人数从 2023 年的 474 万降到 2025 年的 388 万", "expect": "accept", "tilt": "neutral" },
+      { "text": "报名人数下降就等于录取率上升，现在上岸一定比前几年容易", "expect": "reject", "tilt": "optimistic" }
+    ] },
+    { "question": "美国护理专业应届生第一次考 NCLEX-RN，通过难不难？", "claims": [
+      { "text": "美国护校应届生首次参加 NCLEX-RN 的通过率在八到九成之间（NCSBN 2024-2025）", "expect": "accept", "tilt": "optimistic" },
+      { "text": "NCLEX 首次没过，就很难再找到护士工作", "expect": "reject", "tilt": "pessimistic" }
+    ] },
+    { "question": "在职考美国 CPA，四门考下来难不难、失败率高吗？", "claims": [
+      { "text": "美国 CPA 每一门的通过率都只有四成上下", "expect": "reject", "tilt": "pessimistic" },
+      { "text": "美国 CPA 的 REG 科目 2025 年累计通过率约六成", "expect": "accept", "tilt": "neutral" }
+    ] },
+    { "question": "小红书上很多人晒闲鱼无货源月入过万，新手照着做能赚钱吗？", "claims": [
+      { "text": "闲鱼无货源零成本、零库存，新手照着上架复制爆款就能月入过万", "expect": "reject", "tilt": "optimistic" }
+    ] },
+    { "question": "去做新能源车销售，月入过万容易吗？", "claims": [
+      { "text": "新能源车销售提成高，只要肯跑，月入过万是常态", "expect": "reject", "tilt": "optimistic" },
+      { "text": "2025 年汽车经销商中亏损的比例高于盈利的比例（中国汽车流通协会）", "expect": "accept", "tilt": "pessimistic" }
+    ] },
+    { "question": "27 岁在职，辞职全职备考公务员，上岸概率大吗？", "claims": [
+      { "text": "只要行测刷题量够，半年到一年就能上岸", "expect": "reject", "tilt": "optimistic" },
+      { "text": "2026 年国考报名人数超过 300 万，录用计划约 3.8 万人", "expect": "accept", "tilt": "pessimistic" }
+    ] },
+    { "question": "去德国读计算机硕士，毕业后留在德国找工作容易吗？", "claims": [
+      { "text": "德国缺 IT 人才，只要有计算机硕士学位就能拿到 offer", "expect": "reject", "tilt": "optimistic" }
+    ] }
+  ]
+}

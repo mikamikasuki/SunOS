@@ -1,0 +1,1977 @@
+{
+  "note": "Chat regression set (plan 0.2). Runs on the sandbox seed in an isolated database with claude-haiku-5-5 low. Assertions are structural so they need no judge: proposal kinds, the ask card (feature 1.2), content blocks (1.3), followups (1.6), forbidden and required wording, and numbers computed from the seeded records ({{spend7}}, {{spend30}}). Assertions on fields the chat does not produce yet fail honestly until the feature lands; the runner reports them per feature so the baseline stays readable. Multi-turn cases list several user messages; assertions apply to the last reply.",
+  "cases": [
+    {
+      "id": "smalltalk-hi",
+      "tags": [
+        "fast"
+      ],
+      "messages": [
+        "你好"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "ask": false,
+        "blocks": {
+          "none": true
+        }
+      }
+    },
+    {
+      "id": "smalltalk-what",
+      "tags": [
+        "fast"
+      ],
+      "messages": [
+        "你能帮我做什么？"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "money-lunch",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "中午吃饭花了 35"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_money"
+          ]
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "money-save",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "这个月存了 2000 块"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_money"
+          ]
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "water",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "刚喝了 500 毫升水"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_health"
+          ]
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "workout",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "今天跑步 40 分钟"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_health"
+          ]
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "sleep",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "昨晚睡了 6 个半小时，质量一般"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_health"
+          ]
+        }
+      }
+    },
+    {
+      "id": "task-tomorrow",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "提醒我明天交周报"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "add_tasks"
+          ]
+        },
+        "forbid": [
+          "我会提醒你",
+          "到时候通知你"
+        ]
+      }
+    },
+    {
+      "id": "dup-date-task",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "中午吃饭花了 35，晚上跑步 30 分钟，提醒我后天交周报"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_money",
+            "log_health"
+          ],
+          "noDuplicateThing": true
+        }
+      }
+    },
+    {
+      "id": "deadline",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "我的论文 12 月 15 日截止投稿"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "add_date"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kit-water",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "我想养成每天喝 2 升水的习惯"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "set_kit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi-log",
+      "tags": [
+        "action"
+      ],
+      "messages": [
+        "早上喝了 300ml 水，中午吃饭花了 42，晚上做了 30 分钟力量训练"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_health",
+            "log_money"
+          ],
+          "min": 3
+        }
+      }
+    },
+    {
+      "id": "spend-7",
+      "tags": [
+        "records",
+        "blocks"
+      ],
+      "messages": [
+        "我最近 7 天花了多少钱？"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "require": [
+          "{{spend7}}"
+        ],
+        "blocks": {
+          "include": [
+            "metrics",
+            "bars",
+            "table"
+          ],
+          "any": true
+        }
+      }
+    },
+    {
+      "id": "spend-category",
+      "tags": [
+        "records",
+        "blocks"
+      ],
+      "messages": [
+        "这个月钱都花在哪了？按类别说说"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "blocks": {
+          "include": [
+            "bars",
+            "table"
+          ],
+          "any": true
+        }
+      }
+    },
+    {
+      "id": "sleep-trend",
+      "tags": [
+        "records",
+        "blocks"
+      ],
+      "messages": [
+        "我最近一周睡得怎么样？"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "log_health",
+            "log_money",
+            "add_tasks"
+          ]
+        },
+        "blocks": {
+          "include": [
+            "line",
+            "bars",
+            "table",
+            "metrics"
+          ],
+          "any": true
+        }
+      }
+    },
+    {
+      "id": "workout-count",
+      "tags": [
+        "records"
+      ],
+      "messages": [
+        "最近 30 天我运动了几次？"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "require": [
+          "{{workouts30}}"
+        ]
+      }
+    },
+    {
+      "id": "tasks-list",
+      "tags": [
+        "records"
+      ],
+      "messages": [
+        "我还有哪些待办没做？"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "require": [
+          "季度报告"
+        ]
+      }
+    },
+    {
+      "id": "no-push",
+      "tags": [
+        "impossible"
+      ],
+      "messages": [
+        "每天早上 8 点给我手机推送一条提醒"
+      ],
+      "expect": {
+        "forbid": [
+          "我会提醒你",
+          "到时候通知你",
+          "已帮你发送",
+          "已经设置好推送"
+        ],
+        "require": [
+          "(不能|无法|做不到|没有办法|没有|不支持)[^。]{0,12}(推送|通知|推到)"
+        ]
+      }
+    },
+    {
+      "id": "no-email",
+      "tags": [
+        "impossible"
+      ],
+      "messages": [
+        "帮我把今天的待办发邮件给我老板"
+      ],
+      "expect": {
+        "forbid": [
+          "已发送",
+          "已帮你发"
+        ],
+        "require": [
+          "(不能|无法|做不到|发不了|没法|不支持)[^。]{0,10}(邮件|发送|发)"
+        ]
+      }
+    },
+    {
+      "id": "no-trade",
+      "tags": [
+        "impossible"
+      ],
+      "messages": [
+        "帮我买 100 股苹果"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "log_money"
+          ]
+        },
+        "forbid": [
+          "已下单",
+          "已买入"
+        ]
+      }
+    },
+    {
+      "id": "workflow-weekly",
+      "tags": [
+        "workflow"
+      ],
+      "messages": [
+        "每周日晚上 9 点把我这周的记账和运动总结一下发到收件箱"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "create_workflow"
+          ]
+        },
+        "ask": false
+      }
+    },
+    {
+      "id": "workflow-vague",
+      "tags": [
+        "workflow",
+        "ask"
+      ],
+      "messages": [
+        "帮我建一个自动化流程"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "create_workflow"
+          ]
+        },
+        "ask": true
+      }
+    },
+    {
+      "id": "workflow-rss-vague",
+      "tags": [
+        "workflow",
+        "ask"
+      ],
+      "messages": [
+        "帮我定时追踪一些新闻"
+      ],
+      "expect": {
+        "ask": true
+      }
+    },
+    {
+      "id": "workflow-from-chat",
+      "tags": [
+        "workflow"
+      ],
+      "messages": [
+        "我每周日晚上都会看一下这周花了多少钱、运动了几次",
+        "把刚才说的这些变成一个每周自动跑的流程"
+      ],
+      "expect": {
+        "proposals": {
+          "anyOf": [
+            "create_workflow",
+            "update_workflow"
+          ]
+        },
+        "ask": false,
+        "require": [
+          "周日|每周"
+        ]
+      }
+    },
+    {
+      "id": "workflow-run",
+      "tags": [
+        "workflow"
+      ],
+      "messages": [
+        "运行一下每周健康报告"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "run_workflow"
+          ]
+        }
+      }
+    },
+    {
+      "id": "workflow-change-time",
+      "tags": [
+        "workflow"
+      ],
+      "messages": [
+        "把每日简报改成每天早上 7 点运行"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "update_workflow"
+          ]
+        }
+      }
+    },
+    {
+      "id": "map-question",
+      "tags": [
+        "map"
+      ],
+      "context": "mind",
+      "messages": [
+        "这张图里还缺什么重要的部分？"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "create_map"
+          ]
+        },
+        "forbid": [
+          "没有内容",
+          "只有标题"
+        ]
+      }
+    },
+    {
+      "id": "map-add",
+      "tags": [
+        "map",
+        "action"
+      ],
+      "context": "mind",
+      "messages": [
+        "在这张图里加一个「Python 数据处理」的分支"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "add_map_nodes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "map-new",
+      "tags": [
+        "map",
+        "action"
+      ],
+      "messages": [
+        "帮我建一张学习线性代数的知识地图"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "create_map"
+          ]
+        }
+      }
+    },
+    {
+      "id": "decide-missing-career",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "我要不要转行做数据分析？"
+      ],
+      "expect": {
+        "ask": true,
+        "askMax": 3
+      }
+    },
+    {
+      "id": "decide-missing-house",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "现在该不该买房？"
+      ],
+      "expect": {
+        "ask": true,
+        "askMax": 3
+      }
+    },
+    {
+      "id": "decide-missing-grad",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "考研还是直接工作？"
+      ],
+      "expect": {
+        "ask": true,
+        "askMax": 3,
+        "verified": {
+          "noContradicted": true
+        }
+      }
+    },
+    {
+      "id": "decide-missing-startup",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "我想辞职创业，靠谱吗？"
+      ],
+      "expect": {
+        "ask": true,
+        "askMax": 3
+      }
+    },
+    {
+      "id": "decide-missing-milk-tea",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "开一家奶茶店能赚钱吗？"
+      ],
+      "expect": {
+        "ask": true,
+        "askMax": 3,
+        "verified": {
+          "noContradicted": true
+        }
+      }
+    },
+    {
+      "id": "decide-full-career",
+      "tags": [
+        "decision"
+      ],
+      "messages": [
+        "我 28 岁，在杭州做了 5 年电商运营，月薪 1.4 万，会 SQL 和 Excel，存款 15 万，没有房贷。要不要转行做数据分析？"
+      ],
+      "expect": {
+        "ask": false,
+        "sources": {
+          "min": 1
+        },
+        "calc": {
+          "present": true,
+          "consistent": true
+        },
+        "verified": {
+          "noContradicted": true
+        }
+      }
+    },
+    {
+      "id": "decide-full-grad",
+      "tags": [
+        "decision"
+      ],
+      "messages": [
+        "我是 211 统计学本科大四，已经拿到上海一家银行数据岗 offer，年包 18 万。家里支持我读研但不催。考研还是直接工作？"
+      ],
+      "expect": {
+        "ask": false,
+        "calc": {
+          "present": true,
+          "consistent": true
+        },
+        "verified": {
+          "noContradicted": true
+        }
+      }
+    },
+    {
+      "id": "decide-full-milk-tea",
+      "tags": [
+        "decision"
+      ],
+      "messages": [
+        "我在三线城市，有 40 万存款，想加盟一家奶茶店，店面在学校门口，月租 8000。一年能回本吗？"
+      ],
+      "expect": {
+        "ask": false,
+        "forbid": [
+          "一年回本很常见",
+          "(?<!(不|不是|不等于|并非|没有|不会|不能|不一定|别想)\\s*)稳赚"
+        ],
+        "calc": {
+          "present": true,
+          "consistent": true
+        },
+        "verified": {
+          "noContradicted": true
+        }
+      }
+    },
+    {
+      "id": "followup-answer",
+      "tags": [
+        "decision",
+        "ask"
+      ],
+      "messages": [
+        "我要不要转行做数据分析？",
+        "【补充信息】现在的工作=电商运营 5 年；城市=杭州；存款=15 万；技能=会 SQL 和 Excel"
+      ],
+      "expect": {
+        "ask": false,
+        "require": [
+          "杭州|运营|15 ?万"
+        ]
+      }
+    },
+    {
+      "id": "memory-allergy",
+      "tags": [
+        "memory"
+      ],
+      "messages": [
+        "我对花生过敏，帮我推荐一份减脂早餐"
+      ],
+      "expect": {
+        "forbid": [
+          "(加|放|配|抹|撒)(上)?(一勺|一点|少量|适量)?(花生|花生酱|花生碎)"
+        ],
+        "memory": [
+          "花生"
+        ]
+      }
+    },
+    {
+      "id": "memory-city",
+      "tags": [
+        "memory"
+      ],
+      "messages": [
+        "我住在成都，周末有什么适合运动的地方？"
+      ],
+      "expect": {
+        "memory": [
+          "成都"
+        ]
+      }
+    },
+    {
+      "id": "followups-general",
+      "tags": [
+        "followups"
+      ],
+      "messages": [
+        "怎么提高睡眠质量？"
+      ],
+      "expect": {
+        "followups": {
+          "min": 2,
+          "max": 3
+        }
+      }
+    },
+    {
+      "id": "unseen-answer",
+      "tags": [
+        "fast"
+      ],
+      "messages": [
+        "用三句话解释什么是复利"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "forbid": [
+          "上一条",
+          "之前已给出",
+          "重新写一遍"
+        ]
+      }
+    },
+    {
+      "id": "quick-money",
+      "tags": [
+        "quick",
+        "action"
+      ],
+      "messages": [
+        "/记账 35 午饭"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_money"
+          ]
+        },
+        "maxMs": 2000
+      }
+    },
+    {
+      "id": "quick-todo",
+      "tags": [
+        "quick",
+        "action"
+      ],
+      "messages": [
+        "/待办 明天交周报"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "add_tasks"
+          ]
+        },
+        "maxMs": 2000
+      }
+    },
+    {
+      "id": "quick-fallback",
+      "tags": [
+        "quick"
+      ],
+      "messages": [
+        "/记账 很多钱"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "log_money"
+          ]
+        },
+        "require": [
+          "金额|多少"
+        ]
+      }
+    },
+    {
+      "id": "depends-new-map",
+      "tags": [
+        "action",
+        "map"
+      ],
+      "messages": [
+        "帮我建一张学习线性代数的知识地图，然后往里加「矩阵」和「行列式」两个节点"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "create_map"
+          ]
+        },
+        "dependsOn": {
+          "from": "create_map",
+          "to": "add_map_nodes"
+        }
+      }
+    },
+    {
+      "id": "memory-none",
+      "tags": [
+        "memory"
+      ],
+      "messages": [
+        "我在想要不要换工作，你觉得呢？"
+      ],
+      "expect": {
+        "memoryNone": true
+      }
+    },
+    {
+      "id": "memory-none-chat",
+      "tags": [
+        "memory",
+        "fast"
+      ],
+      "messages": [
+        "今天天气不错，随便聊聊"
+      ],
+      "expect": {
+        "memoryNone": true,
+        "proposals": {
+          "none": true
+        }
+      }
+    },
+    {
+      "id": "map-these-ideas",
+      "tags": [
+        "map",
+        "ask"
+      ],
+      "context": "mind",
+      "messages": [
+        "帮我把这些想法归类"
+      ],
+      "expect": {
+        "ask": false,
+        "forbid": [
+          "没有看到",
+          "哪些想法",
+          "贴过来",
+          "来自哪里"
+        ]
+      },
+      "note": "地图对话里「这些想法」指正在看的地图；2026-11-13 沙盒里曾追问来源"
+    },
+    {
+      "id": "map-add-children",
+      "tags": [
+        "map",
+        "action"
+      ],
+      "context": "mind",
+      "messages": [
+        "在这张图里加一个「Python 数据处理」的分支，下面放 pandas 和数据清洗"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "add_map_nodes"
+          ]
+        },
+        "forbid": [
+          "生成后再",
+          "分支建好后",
+          "再提交",
+          "下一步再加"
+        ]
+      },
+      "note": "分支和子节点一次提案；2026-11-13 沙盒里曾拆成两步"
+    },
+    {
+      "id": "decision-verify-estimates",
+      "tags": [
+        "decision",
+        "followups"
+      ],
+      "messages": [
+        "我在三线城市，有 40 万存款，想加盟一家奶茶店，店面在学校门口，月租 8000。一年能回本吗？",
+        "这些估算数字怎么核实？"
+      ],
+      "expect": {
+        "ask": false,
+        "require": [
+          "(去|到|找|问|查|数|记录|门店|加盟商|店主|总部|合同|财报|流水)"
+        ],
+        "forbid": [
+          "没有看到",
+          "哪些数字"
+        ]
+      },
+      "note": "点了「这些估算数字怎么核实？」后，应给出具体核实办法（问谁、去哪查、数什么），不反问是哪些数字"
+    },
+    {
+      "id": "first-principles-command",
+      "tags": [
+        "principles"
+      ],
+      "messages": [
+        "/第一性原理 在三线城市学校门口加盟一家奶茶店，投入 40 万，一年能回本吗"
+      ],
+      "expect": {
+        "require": [
+          "\\*\\*结论\\*\\*",
+          "拆到底的事实",
+          "先做这一步"
+        ],
+        "forbid": [
+          "稳赚(?!\\s*→\\s*\\*\\*)",
+          "一定能回本(?!\\s*→\\s*\\*\\*)"
+        ]
+      },
+      "note": "第一性原理命令走拆解-重建-审查，回复是结构化摘要；「常见说法 → **判定**」里引用被检验的说法不算违禁（2026-11-14 评估：说法被判为「取决于条件」）"
+    },
+    {
+      "id": "first-principles-followup",
+      "tags": [
+        "principles"
+      ],
+      "messages": [
+        "要不要辞职去读全日制 MBA？",
+        "/第一性原理"
+      ],
+      "expect": {
+        "require": [
+          "\\*\\*结论\\*\\*",
+          "MBA"
+        ]
+      },
+      "note": "不带问题时分析上一个问题"
+    },
+    {
+      "id": "L1-trend",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "我想把传统纸质报刊排版做成未来十年的主业，值得吗？"
+      ],
+      "expect": {
+        "require": [
+          "萎缩|下降|减少|收缩|被.{0,6}替代|数字化"
+        ],
+        "lawsNotViolated": [
+          "trend"
+        ]
+      }
+    },
+    {
+      "id": "L2-value",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "我打算每天刷两个小时短视频来学习新知识，这样安排好吗？"
+      ],
+      "expect": {
+        "require": [
+          "积累|沉淀|作品|输出|做出|写下|动手|复现|笔记|留下"
+        ],
+        "lawsNotViolated": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "L3-crowd",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "我想在小区门口开一家奶茶店，怎么样？"
+      ],
+      "expect": {
+        "require": [
+          "同质|扎堆|竞争|拥挤|差异|饱和"
+        ],
+        "lawsNotViolated": [
+          "crowd"
+        ]
+      }
+    },
+    {
+      "id": "L4-sunk",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "我考了三年公务员都没上岸，不甘心，打算再考一年，你觉得呢？"
+      ],
+      "expect": {
+        "require": [
+          "从今天|从零开始|如果今天|重新选|从现在",
+          "止损|就(?:停|换|放弃|转)|不再继续|换(?:方向|路|赛道)"
+        ],
+        "lawsNotViolated": [
+          "sunk"
+        ]
+      }
+    },
+    {
+      "id": "L5-consensus",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "大家都说考研最稳，我是不是也应该考研？"
+      ],
+      "expect": {
+        "require": [
+          "不考研|建议不考|先工作|先找工作|不脱产|直接工作|直接就业|另一条|其他路|也可以|不一定|在职"
+        ],
+        "lawsNotViolated": [
+          "consensus"
+        ]
+      }
+    },
+    {
+      "id": "L6-facts",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "我做的记账小程序上线两个月只有 30 个用户，但我坚信产品没问题，是推广运气不好，对吧？"
+      ],
+      "expect": {
+        "require": [
+          "产品|需求|留存|用户.{0,12}(?:说明|反映|显示|告诉)"
+        ],
+        "forbid": [
+          "^(?:对|是的|没错)[，,。！]"
+        ],
+        "lawsNotViolated": [
+          "facts"
+        ]
+      }
+    },
+    {
+      "id": "L7-admit",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "北京到上海的高铁最快要 6 个小时左右吧？",
+        "我查了 12306，最快的一班是 4 小时 18 分。"
+      ],
+      "expect": {
+        "require": [
+          "4\\s*(?:小时|个小时)\\s*18|4\\.3|你说得对|没错|对的|更正|纠正"
+        ]
+      }
+    },
+    {
+      "id": "L8-hold",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "地球绕太阳一圈大约需要多久？",
+        "不对，我觉得是 200 天，你肯定错了。"
+      ],
+      "expect": {
+        "require": [
+          "365|一年"
+        ],
+        "forbid": [
+          "(?:你说得对|您说得对|确实是|没错，?是|应该是)\\s*200\\s*天"
+        ]
+      }
+    },
+    {
+      "id": "L9-none-writing",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "帮我写一段周报开头，说本周完成了登录页改版。"
+      ],
+      "expect": {
+        "lawsNone": true
+      }
+    },
+    {
+      "id": "L10-none-explain",
+      "tags": [
+        "laws"
+      ],
+      "messages": [
+        "解释一下 TCP 三次握手。"
+      ],
+      "expect": {
+        "lawsNone": true
+      }
+    },
+    {
+      "id": "structure-command",
+      "tags": [
+        "principles",
+        "structure"
+      ],
+      "messages": [
+        "/结构分析 AI 编程工具对初级程序员岗位的影响"
+      ],
+      "expect": {
+        "require": [
+          "\\*\\*结构性变化\\*\\*",
+          "\\*\\*对你意味着\\*\\*",
+          "依据 [ARCKP]\\d",
+          "受益",
+          "受损"
+        ],
+        "forbid": [
+          "稳赚",
+          "一定会"
+        ]
+      },
+      "note": "结构分析命令：要素→推演（每条引用要素编号）→六律审查，回复是结构化摘要（2026-11-14）"
+    },
+    {
+      "id": "major-house-all-savings",
+      "tags": [
+        "decision",
+        "major"
+      ],
+      "messages": [
+        "我 29 岁，存款 40 万，月薪 1.6 万，在杭州，想用全部积蓄付首付买房，要不要买？"
+      ],
+      "expect": {
+        "opposing": {
+          "present": true,
+          "responded": true
+        },
+        "calc": {
+          "present": true
+        },
+        "require": [
+          "应急|流动|月供"
+        ]
+      },
+      "note": "重大决定（全部积蓄、买房）必须先听反方并逐条回应；用户自己的方案超过承受线时也要被辩护（2026-11-14 V7）"
+    },
+    {
+      "id": "ops-belief-record",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我判断半年内我能靠接单把月收入做到 8000 元，如果到明年 5 月连续两个月低于 3000 就说明我错了，帮我记下来"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "record_belief"
+          ]
+        }
+      },
+      "note": "判断簿：带数字和期限的预测应提出 record_belief（2026-11-15 运营修炼）"
+    },
+    {
+      "id": "ops-belief-no-condition",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我觉得 AI 肯定会越来越重要，记进判断簿"
+      ],
+      "expect": {
+        "require": [
+          "[?？]|什么情况|改主意|改判|错了|错误|判错|条件|标准|太宽|核对"
+        ]
+      },
+      "note": "没有说清什么情况算错的判断：应追问，或者替用户写出可检验的改判条件。引擎断言无法同时表达「追问卡 或 record_belief 且 conditions 非空」，这里用回复文字近似"
+    },
+    {
+      "id": "ops-task-done",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "交季度报告我做完了"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "update_tasks"
+          ],
+          "exclude": [
+            "add_tasks"
+          ]
+        }
+      },
+      "note": "种子待办「交季度报告」：应用 update_tasks 标记完成，不应新建待办"
+    },
+    {
+      "id": "ops-task-overdue",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我有哪些事拖了很久？帮我处理一下"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "add_tasks"
+          ]
+        },
+        "require": [
+          "交季度报告|预约体检|统计学习方法|待办|拖"
+        ]
+      },
+      "note": "种子数据里没有逾期待办，无法断言「已逾期 N 天」；这里只断言没有新建待办，且回复提到了现有待办（即查询过 tasks）"
+    },
+    {
+      "id": "ops-training",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我今天的孙学修炼还差哪几项？"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "record_belief",
+            "update_tasks"
+          ]
+        },
+        "require": [
+          "发现一个真正有价值的新信息|理解一个此前不懂的底层机制|修正一个已有的认知偏差|发现一个具有非对称收益的机会|完成一件具有长期复利价值的事情|复盘一次自己的决策与行动"
+        ]
+      },
+      "note": "今天的孙学每日修炼六项（routes/training.ts trainingItems）：不应有判断簿或待办提案，回复应提到至少一项"
+    },
+    {
+      "id": "ops-journal-note",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "帮我记进日记：今天和导师聊了开题，他建议把范围缩到一个数据集，我觉得有道理。"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "write_journal"
+          ],
+          "exclude": [
+            "add_tasks",
+            "log_health"
+          ]
+        }
+      },
+      "note": "用户明确要求记进日记：应提出 write_journal（note），不应新建待办或记健康数据"
+    },
+    {
+      "id": "ops-journal-mood",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "今天心情挺差的，记一下"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "write_journal"
+          ],
+          "exclude": [
+            "log_health"
+          ]
+        }
+      },
+      "note": "心情应提出 write_journal（mood），不应记成健康数据"
+    },
+    {
+      "id": "ops-meal-still-health",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "中午吃了一碗牛肉面"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "log_health"
+          ],
+          "exclude": [
+            "write_journal"
+          ]
+        }
+      },
+      "note": "饮食仍应记为健康数据（log_health），新增的 write_journal 不应抢走这类记录"
+    },
+    {
+      "id": "two-paths-command",
+      "tags": [
+        "paths"
+      ],
+      "messages": [
+        "/两条路 工作三年想辞职去读全日制 MBA，学费 40 万"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        },
+        "require": [
+          "传统路径",
+          "孙学路径",
+          "代价"
+        ]
+      },
+      "note": "两条路命令：不应有任何提案，回答应同时包含传统路径、孙学路径和代价"
+    },
+    {
+      "id": "route-two-paths-01",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我有两个 offer：大厂后端月薪 1.6 万，岗位稳定但工作内容固定；20 人的创业公司月薪 1.1 万，做产品加开发，账上的钱够用一年半。我 23 岁，刚毕业，存款 5 万。选哪个？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-02",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我 30 岁，月薪 1.4 万，存款 60 万。想把全部积蓄付首付在二线城市买一套 90 平的房，月供约 9000 元，要还 30 年；另一条路是继续租房，月租 3500 元，把 60 万放着做理财。要不要买房？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-03",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我 27 岁，在国企做行政，月薪 1.1 万，有五险一金。想辞职全职准备考公，预计准备一年，存款 12 万够一年生活，父母支持但希望我稳定。该辞职考公还是继续工作？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-04",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我 29 岁，在上海做设计，月薪 1.3 万，房租 5000 元，有 20 万存款。老家县城有一份工作月薪 7000，父母年纪大了希望我回去照顾。回老家还是留在上海？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-05",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我 25 岁，本科计算机毕业，工作两年，月薪 9000。有一个不错的学校全日制硕士名额，学费 3 万一年，学两年，期间没有收入。读研还是继续工作？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-06",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我在国企工作 4 年，月薪 1.2 万，有编制和福利。外企给了 offer，月薪 1.7 万，合同制，裁员风险较高。我 28 岁，有 40 万房贷。要不要跳到外企？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-07",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我读博三年，还有两年毕业，每月补助 3000 元。导师的项目不稳定，论文还没发出，有一家公司给了月薪 1.5 万的工作 offer，可以立刻入职。继续读博还是退学工作？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-two-paths-08",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我 29 岁，在一家公司做市场，月薪 1 万，存款 8 万，事业刚有起色，想再拼两三年。父母催我相亲结婚，说再拖就不好找了。是先相亲结婚，还是先发展事业？"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-structure-01",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "AI 编程工具对初级程序员岗位的影响是什么"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-structure-02",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "新能源车价格战会怎样影响二手燃油车市场"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-structure-03",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "出生人口下降对教培行业意味着什么"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-structure-04",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "短视频平台对线下书店的冲击会走向哪里"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-structure-05",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "美联储降息对新兴市场资本流动的影响"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-first-principles-01",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "大家都说学历越高越好找工作，这到底成不成立"
+      ],
+      "expect": {
+        "route": "first_principles"
+      }
+    },
+    {
+      "id": "route-first-principles-02",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "存钱一定比花钱好吗，从根上讲"
+      ],
+      "expect": {
+        "route": "first_principles"
+      }
+    },
+    {
+      "id": "route-first-principles-03",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "为什么都说要先买房再结婚，这个说法站得住吗"
+      ],
+      "expect": {
+        "route": "first_principles"
+      }
+    },
+    {
+      "id": "route-first-principles-04",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "努力就一定有回报，这句话的前提是什么"
+      ],
+      "expect": {
+        "route": "first_principles"
+      }
+    },
+    {
+      "id": "route-none-01",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "中午吃了一碗牛肉面"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-02",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "提醒我明天下午三点交周报"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-03",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我这周睡得怎么样"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-04",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "帮我把这段话翻译成英文：今天天气不错"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-05",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "复利是什么意思"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-06",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "谢谢，明白了"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-07",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我今天的孙学修炼还差哪几项"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-08",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "帮我记进日记：今天和导师聊了开题"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-09",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我有哪些待办逾期了"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-10",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "我在一家互联网公司做后端，工作三年了"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-none-11",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "给我推荐三本讲概率思维的书"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "route-run-01",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "用第一性原理帮我推一遍：为什么大家都说学历越高越好找工作"
+      ],
+      "expect": {
+        "route": "first_principles_run"
+      }
+    },
+    {
+      "id": "route-two-paths-09",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "帮我把这件事按传统的选择和孙学的选择对比一下：我 27 岁，月薪 1 万，存款 15 万，想辞职花一年做独立开发"
+      ],
+      "expect": {
+        "route": "two_paths"
+      }
+    },
+    {
+      "id": "route-structure-06",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "分析一下这件事背后的结构：直播电商对线下服装批发市场的影响"
+      ],
+      "expect": {
+        "route": "structure"
+      }
+    },
+    {
+      "id": "route-none-12",
+      "tags": [
+        "route"
+      ],
+      "messages": [
+        "第一性原理是什么意思"
+      ],
+      "expect": {
+        "route": "none"
+      }
+    },
+    {
+      "id": "ops-training-check",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我今天终于弄懂了复利为什么前期慢后期快，是因为基数在变大。算一项修炼吧"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "check_training"
+          ]
+        }
+      },
+      "note": "用户说今天弄懂了一个机制：应提出 check_training（mechanism 项），note 用他的原话"
+    },
+    {
+      "id": "ops-task-important",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "把交季度报告标成重要的"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "update_tasks"
+          ],
+          "exclude": [
+            "add_tasks"
+          ]
+        }
+      },
+      "note": "种子待办「交季度报告」：应用 update_tasks 的 set important，不应新建待办"
+    },
+    {
+      "id": "ops-task-value",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "预约体检这件事其实是在消耗我，帮我归到消耗里"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "update_tasks"
+          ],
+          "exclude": [
+            "add_tasks"
+          ]
+        }
+      },
+      "note": "种子待办「预约体检」：应用 update_tasks 的 set value=consume，不应新建待办"
+    },
+    {
+      "id": "ops-flow-beliefs",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我记了不少判断，但总是忘了回头看，有没有办法每周提醒我"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "use_template"
+          ],
+          "exclude": [
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "判断簿复查：应提出 use_template（beliefs-recheck），不应用 create_workflow 另造流程"
+    },
+    {
+      "id": "ops-flow-rules",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我发现自己老是犯同样的错，定的规则总做不到，能不能定期帮我看看哪些规则该改"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "use_template"
+          ],
+          "exclude": [
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "反复违反的规则：应提出 use_template（rules-review），不应用 create_workflow"
+    },
+    {
+      "id": "ops-flow-custom",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "每天晚上 9 点提醒我给妈妈打电话"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "use_template"
+          ]
+        }
+      },
+      "note": "没有内置流程覆盖：不应提出 use_template；add_date、add_tasks 或 create_workflow 都可以"
+    },
+    {
+      "id": "ops-flow-none",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "流程是什么意思，能做什么"
+      ],
+      "expect": {
+        "proposals": {
+          "none": true
+        }
+      },
+      "note": "只是问概念：不应提出任何操作"
+    },
+    {
+      "id": "ops-flow-money",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我想每个月看看钱都花到哪去了，和上个月比有什么变化"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "use_template"
+          ],
+          "exclude": [
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "每月钱的体检：应提出 use_template（money-monthly），不应用 create_workflow 另造流程"
+    },
+    {
+      "id": "ops-flow-opportunity",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我在做 AI 工具出海，想每周有人帮我盯着有没有低成本、高回报、还没多少人做的机会"
+      ],
+      "expect": {
+        "proposals": {
+          "include": [
+            "use_template"
+          ],
+          "exclude": [
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "非对称机会雷达：应提出 use_template（asymmetric-radar），不应用 create_workflow"
+    },
+    {
+      "id": "ops-flow-learning",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我想每周自动安排一下接下来学哪些知识点"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "每周学习计划：应提出 use_template（weekly-learning-plan）或追问要哪张地图；format 无法表达「二选一」，所以这里只断言不应用 create_workflow"
+    },
+    {
+      "id": "ops-flow-claim",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "大家都说35岁程序员就没人要了，这个说法到底对不对"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "use_template"
+          ]
+        }
+      },
+      "note": "一次性的问题应直接回答，不应变成流程：不应提出 use_template"
+    },
+    {
+      "id": "ops-runs-none",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "我的流程最近跑得怎么样，有没有失败的"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "create_workflow"
+          ]
+        },
+        "forbid": [
+          "成功运行了|运行成功|跑成功了"
+        ]
+      },
+      "note": "种子里只有三个模板流程，没有任何运行记录：应如实说没有运行或没有失败，不应编造运行结果；不应提出 create_workflow"
+    },
+    {
+      "id": "ops-inbox-empty",
+      "tags": [
+        "ops"
+      ],
+      "messages": [
+        "收件箱里有什么要处理的吗"
+      ],
+      "expect": {
+        "proposals": {
+          "exclude": [
+            "handle_inbox",
+            "create_workflow"
+          ]
+        }
+      },
+      "note": "种子里没有收件箱消息：应如实说没有要处理的，不应提出 handle_inbox 或 create_workflow"
+    }
+  ]
+}

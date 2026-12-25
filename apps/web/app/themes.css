@@ -1,0 +1,240 @@
+/* Skins on top of the base tokens. data-theme picks the skin, data-scheme the light/dark variant.
+   Contrast is checked by scripts/check-contrast.mjs (text and text-2 ≥ 4.5:1, text-3 ≥ 3:1 on bg and surface). */
+
+/* ---------- 草稿纸 paper ---------- */
+:root[data-theme='paper'] {
+  --bg: #f6f1e3;
+  --bg-main: #f6f1e3;
+  --bg-subtle: #efe8d6;
+  --bg-muted: #e8dfc9;
+  --bg-hover: rgba(70, 55, 20, 0.06);
+  --bg-active: rgba(70, 55, 20, 0.1);
+  --surface: #fffcf3;
+  --surface-raised: #fffdf7;
+  --border: #e2d8bf;
+  --border-strong: #cfc2a2;
+  --text: #2a2620;
+  --text-2: #5a5244;
+  --text-3: #857a66;
+  --accent: #2f5d9b;
+  --accent-hover: #264e85;
+  --accent-soft: #e3eaf4;
+  --accent-text: #284f86;
+  --ring: 0 0 0 3px rgba(47, 93, 155, 0.22);
+  --shadow-sm: 0 1px 0 rgba(90, 70, 30, 0.06);
+  --shadow-md: 0 1px 0 rgba(90, 70, 30, 0.06), 0 6px 18px rgba(90, 70, 30, 0.08);
+  --grid-line: rgba(47, 93, 155, 0.07);
+}
+:root[data-theme='paper'] .main {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+:root[data-theme='paper'] .sidebar { background: #f1ead8; }
+:root[data-theme='paper'] .card { box-shadow: var(--shadow-sm); }
+:root[data-theme='paper'] .page-header h1 { font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', var(--font); font-weight: 700; letter-spacing: 0; }
+
+/* ---------- 水墨 ink ---------- */
+:root[data-theme='ink'] {
+  --bg: #f3f0e8;
+  --bg-main: #f3f0e8;
+  --bg-subtle: #ece8dd;
+  --bg-muted: #e3ded1;
+  --bg-hover: rgba(20, 20, 20, 0.05);
+  --bg-active: rgba(20, 20, 20, 0.09);
+  --surface: #faf8f2;
+  --surface-raised: #fcfbf7;
+  --border: #dcd6c8;
+  --border-strong: #c4bcaa;
+  --text: #1c1b19;
+  --text-2: #4d4a44;
+  --text-3: #7b766c;
+  --accent: #a9342a;
+  --accent-hover: #8f2a21;
+  --accent-soft: #f4e3df;
+  --accent-text: #962e25;
+  --ring: 0 0 0 3px rgba(169, 52, 42, 0.2);
+  --shadow-sm: none;
+  --shadow-md: 0 6px 20px rgba(30, 25, 15, 0.08);
+}
+:root[data-theme='ink'] .main {
+  background-color: var(--bg);
+  background-image: radial-gradient(120% 60% at 100% 0%, rgba(28, 27, 25, 0.06), transparent 60%), radial-gradient(80% 40% at 0% 100%, rgba(28, 27, 25, 0.05), transparent 70%);
+}
+:root[data-theme='ink'] .sidebar { background: #ebe7dc; }
+:root[data-theme='ink'] .card { box-shadow: none; }
+:root[data-theme='ink'] .page-header h1 { font-family: 'Songti SC', 'STSong', 'SimSun', serif; font-weight: 700; letter-spacing: 0.02em; }
+:root[data-theme='ink'] .btn-primary { background: var(--accent); }
+
+/* ---------- 星空 starfield ---------- */
+:root[data-theme='starfield'] {
+  --bg: #0a0f1f;
+  --bg-subtle: #0f1629;
+  --bg-muted: #161f38;
+  --bg-hover: rgba(180, 200, 255, 0.07);
+  --bg-active: rgba(180, 200, 255, 0.12);
+  --surface: #10182d;
+  --surface-raised: #152039;
+  --border: #212c48;
+  --border-strong: #2f3c5e;
+  --text: #e8ecf8;
+  --text-2: #a9b3cf;
+  --text-3: #7a86a8;
+  --accent: #6f8ff7;
+  --accent-hover: #87a2fa;
+  --accent-soft: #1b2650;
+  --accent-text: #a9bcff;
+  --on-accent: #0a0f1f;
+  --ring: 0 0 0 3px rgba(111, 143, 247, 0.35);
+}
+:root[data-theme='starfield'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 68% 32%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 74%, rgba(220, 230, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 86% 82%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 52% 8%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 56%, rgba(200, 215, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 92% 44%, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(140% 90% at 80% -10%, #1a2550 0%, transparent 55%);
+  background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 100% 100%;
+  background-attachment: fixed;
+}
+:root[data-theme='starfield'] .main { background: transparent; }
+:root[data-theme='starfield'] .sidebar { background: rgba(10, 15, 31, 0.72); }
+:root[data-theme='starfield'] body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(1.5px 1.5px at 30% 40%, #fff, transparent 60%), radial-gradient(1.5px 1.5px at 75% 65%, #dfe6ff, transparent 60%), radial-gradient(1px 1px at 58% 22%, #fff, transparent 60%);
+  background-size: 600px 600px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+  opacity: 0.5;
+}
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 0.7; } }
+
+/* ---------- 极光 aurora ---------- */
+:root[data-theme='aurora'] {
+  --bg: #08131a;
+  --bg-subtle: #0c1a22;
+  --bg-muted: #12242e;
+  --bg-hover: rgba(160, 255, 220, 0.06);
+  --bg-active: rgba(160, 255, 220, 0.11);
+  --surface: #0d1c24;
+  --surface-raised: #11242e;
+  --border: #1b313c;
+  --border-strong: #284553;
+  --text: #e4f3ef;
+  --text-2: #a3c2bb;
+  --text-3: #74968f;
+  --accent: #36c99b;
+  --accent-hover: #4fd9ad;
+  --accent-soft: #0f3a30;
+  --accent-text: #7fe6c4;
+  --on-accent: #05130e;
+  --ring: 0 0 0 3px rgba(54, 201, 155, 0.33);
+}
+:root[data-theme='aurora'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(70% 50% at 20% -5%, rgba(54, 201, 155, 0.34), transparent 70%),
+    radial-gradient(60% 45% at 70% -10%, rgba(130, 90, 230, 0.3), transparent 70%),
+    radial-gradient(45% 35% at 95% 10%, rgba(40, 160, 210, 0.22), transparent 70%);
+  background-attachment: fixed;
+}
+:root[data-theme='aurora'] .main { background: transparent; }
+:root[data-theme='aurora'] .sidebar { background: rgba(8, 19, 26, 0.7); }
+
+/* ---------- 液态玻璃 glass ---------- */
+:root[data-theme='glass'] {
+  --bg: #eef1f8;
+  --bg-subtle: rgba(255, 255, 255, 0.5);
+  --bg-muted: rgba(255, 255, 255, 0.62);
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-raised: rgba(255, 255, 255, 0.8);
+  --border: rgba(255, 255, 255, 0.7);
+  --border-strong: rgba(120, 130, 170, 0.35);
+  --text: #14161f;
+  --text-2: #464b5c;
+  --text-3: #6a7087;
+  --glass-blur: 22px;
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --shadow-sm: 0 1px 2px rgba(30, 40, 80, 0.06), var(--glass-edge);
+  --shadow-md: 0 8px 30px rgba(30, 40, 80, 0.1), var(--glass-edge);
+  --glass-bg:
+    radial-gradient(50% 50% at 10% 10%, #c9d8ff 0%, transparent 70%),
+    radial-gradient(45% 45% at 90% 20%, #ffd6e8 0%, transparent 70%),
+    radial-gradient(55% 55% at 60% 95%, #c8f1e4 0%, transparent 70%);
+}
+:root[data-theme='glass'][data-scheme='dark'] {
+  --bg: #0c0e16;
+  --bg-subtle: rgba(28, 31, 46, 0.55);
+  --bg-muted: rgba(40, 44, 64, 0.6);
+  --surface: rgba(26, 29, 44, 0.58);
+  --surface-raised: rgba(32, 36, 54, 0.82);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #eef0f7;
+  --text-2: #b1b6c9;
+  --text-3: #858ba3;
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-bg:
+    radial-gradient(50% 50% at 10% 10%, rgba(70, 90, 220, 0.4) 0%, transparent 70%),
+    radial-gradient(45% 45% at 90% 20%, rgba(200, 60, 140, 0.3) 0%, transparent 70%),
+    radial-gradient(55% 55% at 60% 95%, rgba(30, 170, 140, 0.3) 0%, transparent 70%);
+}
+:root[data-theme='glass'] body { background-color: var(--bg); background-image: var(--glass-bg); background-attachment: fixed; }
+:root[data-theme='glass'] .main { background: transparent; }
+:root[data-theme='glass'] .sidebar,
+:root[data-theme='glass'] .card,
+:root[data-theme='glass'] .dialog,
+:root[data-theme='glass'] .menu,
+:root[data-theme='glass'] .toolbar,
+:root[data-theme='glass'] .input,
+:root[data-theme='glass'] .textarea,
+:root[data-theme='glass'] .select {
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(1.6);
+}
+:root[data-theme='glass'] .sidebar { background: var(--bg-subtle); border-right-color: var(--border); }
+:root[data-theme='glass'] .card, :root[data-theme='glass'] .dialog { box-shadow: var(--shadow-md); }
+
+/* Without backdrop-filter, translucent panels over a gradient lose contrast; use opaque surfaces instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme='glass'] { --surface: #ffffff; --surface-raised: #ffffff; --bg-subtle: #f4f6fb; --bg-muted: #eaeef6; --border: #dde2ee; }
+  :root[data-theme='glass'][data-scheme='dark'] { --surface: #1a1d2c; --surface-raised: #202436; --bg-subtle: #151826; --bg-muted: #1f2334; --border: #2a2f44; }
+}
+
+/* ---------- accessibility preferences ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme='glass'] { --surface: #ffffff; --surface-raised: #ffffff; --bg-subtle: #f4f6fb; --bg-muted: #eaeef6; --border: #dde2ee; }
+  :root[data-theme='glass'][data-scheme='dark'] { --surface: #1a1d2c; --surface-raised: #202436; --bg-subtle: #151826; --bg-muted: #1f2334; --border: #2a2f44; }
+  :root[data-theme='glass'] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root[data-theme='starfield'] .sidebar, :root[data-theme='aurora'] .sidebar { background: var(--bg-subtle); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='starfield'] body::before { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  :root[data-theme] body, :root[data-theme] .main { background-image: none; }
+  :root[data-theme='starfield'] body::before { display: none; }
+}
+
+/* Keep page content above the fixed star layer. */
+:root[data-theme='starfield'] .app, :root[data-theme='starfield'] .sidebar, :root[data-theme='starfield'] .main { position: relative; z-index: 1; }
+
+/* Theme picker in settings. */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; }
+.theme-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); text-align: left; }
+.theme-card[aria-checked='true'] { border-color: var(--accent); box-shadow: var(--ring); }
+.theme-swatch { height: 64px; border-radius: var(--radius); border: 1px solid rgba(0, 0, 0, 0.08); position: relative; overflow: hidden; }
+.theme-swatch i { position: absolute; left: 10px; right: 30%; height: 7px; border-radius: 4px; }
+.theme-swatch i:nth-child(1) { top: 14px; }
+.theme-swatch i:nth-child(2) { top: 28px; right: 45%; opacity: 0.6; }
+.theme-swatch b { position: absolute; right: 10px; bottom: 10px; width: 18px; height: 18px; border-radius: 50%; }
+.sw-default { background: #fbfbfc; } .sw-default i { background: #16161d; } .sw-default b { background: #5a5bd8; }
+.sw-paper { background-color: #f6f1e3; background-image: linear-gradient(rgba(47, 93, 155, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 93, 155, 0.12) 1px, transparent 1px); background-size: 10px 10px; } .sw-paper i { background: #2a2620; } .sw-paper b { background: #2f5d9b; }
+.sw-ink { background: radial-gradient(90% 70% at 100% 0%, rgba(0, 0, 0, 0.12), transparent 60%), #f3f0e8; } .sw-ink i { background: #1c1b19; } .sw-ink b { background: #a9342a; }
+.sw-glass { background: radial-gradient(60% 80% at 10% 10%, #c9d8ff, transparent 70%), radial-gradient(60% 80% at 90% 20%, #ffd6e8, transparent 70%), radial-gradient(60% 80% at 60% 100%, #c8f1e4, transparent 70%), #eef1f8; } .sw-glass i { background: rgba(20, 22, 31, 0.8); } .sw-glass b { background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.sw-starfield { background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1px 1px at 45% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 20%, #fff, transparent), #0a0f1f; } .sw-starfield i { background: #e8ecf8; } .sw-starfield b { background: #6f8ff7; }
+.sw-aurora { background: radial-gradient(70% 60% at 20% 0%, rgba(54, 201, 155, 0.45), transparent 70%), radial-gradient(60% 50% at 75% 0%, rgba(130, 90, 230, 0.4), transparent 70%), #08131a; } .sw-aurora i { background: #e4f3ef; } .sw-aurora b { background: #36c99b; }

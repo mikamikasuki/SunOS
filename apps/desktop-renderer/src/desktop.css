@@ -1,0 +1,25 @@
+html, body { margin: 0; height: 100%; background: #0f0f12; color: #ececf0; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
+.boot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.mark { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: linear-gradient(135deg, #ffb547, #ff7a45 55%, #e0457b); }
+h1 { margin: 6px 0 0; font-size: 20px; }
+p { margin: 0; color: #a5a5b0; font-size: 13px; }
+#root { height: 100%; }
+.desktop { height: 100%; display: flex; flex-direction: column; }
+.desktop-bar { display: flex; align-items: center; gap: 18px; padding: 8px 16px; border-bottom: 1px solid #303039; font-size: 12px; }
+.desktop-bar span { flex: 1; color: #a5a5b0; }
+.desktop-body { flex: 1; min-height: 0; display: flex; }
+.workspace { flex: 1; min-width: 0; border: 0; height: 100%; background: #fff; }
+.boot.workspace { background: #0f0f12; }
+.native-panel { width: min(360px, 45vw); padding: 18px; overflow: auto; border-left: 1px solid #303039; }
+.native-panel p { overflow-wrap: anywhere; margin-bottom: 12px; }
+.native-panel nav { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; }
+button, input, textarea, select { font: inherit; color: inherit; background: #24242d; border: 1px solid #444452; border-radius: 6px; padding: 7px 10px; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; }
+label { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+textarea { resize: vertical; }
+
+.local-library { border-top: 1px solid #303039; margin-top: 20px; padding-top: 8px; }
+.local-library button { margin: 3px; overflow-wrap: anywhere; }
+.local-library ul { padding-left: 18px; }
+.file-preview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow: auto; font-size: 12px; }
