@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="apps/web/public/logo.png" width="112" alt="SunOS 图标" />
-</p>
-
-<h1 align="center">SunOS</h1>
+<h2 align="center">
+  <img src="apps/web/public/logo.png" width="32" align="center" alt="" />
+  SunOS
+</h2>
 
 <p align="center">基于孙学的个人操作系统</p>
 
@@ -26,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/home.png" alt="SunOS 首页，星空主题" />
+  <img src="docs/images/home.png" alt="SunOS 主页面，极光主题" />
 </p>
 
 SunOS 包括日报、探索、健康、投资、对话、待办、日记和自动化流程。本地运行，数据存在自己的电脑上，支持本地模型和远程模型。
